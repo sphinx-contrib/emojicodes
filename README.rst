@@ -28,6 +28,14 @@ Then you can use emoji code replacements by writing them between bars:
 
    Don't you love it? |:heart_eyes:|
 
+When using Markdown with MyST-Parser, enable both ``myst_parser`` and
+``sphinxemoji.sphinxemoji`` in ``conf.py``. Use the ``emoji`` role directly
+in your Markdown files:
+
+.. code:: markdown
+
+   A smile {emoji}`smile` and a snake {emoji}`:snake:`.
+
 You can find the list of all supported emoji codes `in the project's documentation page
 <https://sphinxemojicodes.readthedocs.io/#supported-codes>`_.
 
