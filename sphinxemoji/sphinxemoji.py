@@ -45,6 +45,14 @@ def load_emoji_codes():
     return codes
 
 
+def emoji_role(name, rawtext, text, lineno, inliner, options=None, content=None):
+    """Route MyST and reStructuredText roles through the same substitutions."""
+    code = ':' + text.strip(':') + ':'
+    ref = nodes.substitution_reference(rawtext, code)
+    inliner.document.note_substitution_ref(ref, code)
+    return [ref], []
+
+
 class EmojiSubstitutions(SphinxTransform):
     default_priority = 211
 
@@ -88,5 +96,6 @@ def setup(app):
                 app.add_js_file(fname)
             elif fname.endswith('.css'):
                 app.add_css_file(fname)
+    app.add_role('emoji', emoji_role)
     app.add_transform(EmojiSubstitutions)
     return {'version': __version__, 'parallel_read_safe': True}
